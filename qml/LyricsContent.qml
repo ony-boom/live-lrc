@@ -87,7 +87,9 @@ Rectangle {
         : alignName === "right" ? Text.AlignRight
         : Text.AlignHCenter
     readonly property int lyricFontSize: Math.round(Config.theme.fontSize * zoom)
-    readonly property int titleFontSize: Math.round(Config.theme.titleFontSize * zoom)
+    // Header stays a fixed size: zoom is for lyric readability, and the header
+    // is a fixed-height band — scaling it with zoom overflowed it.
+    readonly property int titleFontSize: Config.theme.titleFontSize
 
     function setZoom(z) {
         const clamped = Math.max(0.5, Math.min(3.0, z));
@@ -472,7 +474,7 @@ Rectangle {
                        : content.alignName === "right" ? "R" : "C"
                 action: () => content.cycleAlign()
             }
-            CtlButton { label: "A−"; action: () => content.setZoom(content.zoom - 0.1) }
+            CtlButton { label: "A\u2212"; action: () => content.setZoom(content.zoom - 0.1) }
             CtlButton { label: "A+"; action: () => content.setZoom(content.zoom + 0.1) }
         }
     }

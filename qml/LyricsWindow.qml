@@ -39,17 +39,26 @@ PanelWindow {
     exclusiveZone: 0
     color: "transparent"
 
+    // True while the user is dragging or resizing the card.
+    readonly property bool interacting: dragArea.pressed || gripArea.pressed
+
     // Only the card receives clicks; everything else passes through to windows
     // below. Use EXPLICIT geometry (not `item: card`) so the clickable region is
     // guaranteed to be the full card rect — `item:` was leaving part of the card
     // (its right side, where the controls live) outside the input region. No
     // radius here: a rounded mask would clip clicks at the corners; visual
     // rounding stays on the card.
+    //
+    // WHILE dragging/resizing, expand the input region to the whole surface: a
+    // layer-shell mask overrides Qt's pointer grab, so a fast drag that lets the
+    // pointer outrun the card would leave the card-sized region and the
+    // compositor would stop sending motion events (the drag stalls). A
+    // full-surface region during interaction keeps the pointer inside it.
     mask: Region {
-        x: card.x
-        y: card.y
-        width: card.width
-        height: card.height
+        x: win.interacting ? 0 : card.x
+        y: win.interacting ? 0 : card.y
+        width: win.interacting ? win.width : card.width
+        height: win.interacting ? win.height : card.height
     }
 
     // Live card geometry. LOCAL and writable, with plain Config defaults — NOT

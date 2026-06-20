@@ -23,7 +23,7 @@
     "height": 360,
     "x": 48,
     "y": 48,
-    "mode": "overlay",
+    "mode": "window",
     "layer": "top"
   },
 

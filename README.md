@@ -82,10 +82,10 @@ Sections (see `config.example.json` for the full set with defaults):
   `artistColor` / `statusColor`. Colors are `"#RRGGBB"` or `"#AARRGGBB"`
   (alpha first).
 - **`window`**: `width`, `height`, initial `x`/`y`, `mode`, and `layer`.
-  - `mode`: `"overlay"` (default) = a frameless floating widget that sits above
-    the desktop (drag/resize it yourself); `"window"` = a **normal window** your
-    window manager decorates and manages (title bar, move/resize/minimize,
-    appears in the taskbar and alt-tab).
+  - `mode`: `"window"` (default) = a **normal window** your window manager
+    decorates and manages (title bar, move/resize/minimize, appears in the
+    taskbar and alt-tab); `"overlay"` = a frameless floating widget that sits
+    above the desktop (drag/resize it yourself).
   - `layer` *(overlay mode only)*: `"top"` = above normal windows,
     `"overlay"` = above fullscreen too, `"bottom"` = behind everything.
 - **`behavior`**: `positionPollMs` (sync granularity), `scrollDurationMs`

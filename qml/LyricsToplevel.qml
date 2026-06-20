@@ -5,11 +5,12 @@
 // other application window. This is the alternative to the layer-shell overlay
 // (LyricsWindow); Config.window.mode = "window" selects it (see shell.qml).
 //
-// There's deliberately nothing here but the window frame: no clickthrough mask,
-// no in-surface drag, no resize grip — the window manager does all of that. The
-// card (LyricsContent) simply fills the window. Its corners are squared off
-// (cornerRadius: 0) since a rounded card inside a square WM frame would leave
-// mismatched corners; the live zoom/alignment toolbar still works as usual.
+// The window manager handles move/resize/minimize via its frame. As a
+// convenience we also let the user drag the header to move the window —
+// delegated to the compositor via startSystemMove() (NOT our own math, unlike
+// the overlay), so it's the native move with no input-region quirks. The card
+// (LyricsContent) fills the window with squared corners (cornerRadius: 0) since
+// a rounded card inside a square WM frame would leave mismatched corners.
 import QtQuick
 import Quickshell
 
@@ -35,5 +36,13 @@ FloatingWindow {
         id: card
         anchors.fill: parent
         cornerRadius: 0   // square: the WM frame provides the window's edges
+
+        // Drag the header to move the window — handed to the compositor.
+        MouseArea {
+            width: parent.width
+            height: card.headerHeight
+            cursorShape: Qt.OpenHandCursor
+            onPressed: win.startSystemMove()
+        }
     }
 }

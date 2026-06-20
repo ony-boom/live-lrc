@@ -60,9 +60,9 @@ Singleton {
                 property int height: 360
                 property int x: 48                       // initial top-left x
                 property int y: 48                       // initial top-left y
-                // "overlay" = frameless floating layer-shell widget (default);
-                // "window" = a normal toplevel window the WM decorates/manages.
-                property string mode: "overlay"
+                // "window" = a normal toplevel window the WM decorates/manages
+                // (default); "overlay" = frameless floating layer-shell widget.
+                property string mode: "window"
                 property string layer: "top"             // top | overlay | bottom (overlay mode only)
             }
 
