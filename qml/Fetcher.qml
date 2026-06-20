@@ -27,14 +27,16 @@ Item {
     readonly property string pythonBin: (Quickshell.env("LIVE_LRC_PYTHON") || "python3")
     readonly property string root: (Quickshell.env("LIVE_LRC_ROOT") || Quickshell.workingDirectory || ".")
 
-    function fetch(title, artist, album, duration) {
+    // forceFresh bypasses the on-disk cache for this one request (used by the
+    // manual retry, so a cached "not found" doesn't just come straight back).
+    function fetch(title, artist, album, duration, forceFresh) {
         if (!title) return;
         // Guard against re-fetching the same request the Process is already on.
         const args = [pythonBin, "-m", "live_lrc.fetch", "--title", title];
         if (artist) { args.push("--artist", artist); }
         if (album) { args.push("--album", album); }
         if (duration && duration > 0) { args.push("--duration", String(Math.round(duration))); }
-        if (!useCache) { args.push("--no-cache"); }
+        if (!useCache || forceFresh) { args.push("--no-cache"); }
         if (enableMusixmatch) { args.push("--enable-musixmatch"); }
 
         loading = true;

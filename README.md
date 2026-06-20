@@ -75,14 +75,19 @@ cp config.example.json ~/.config/live-lrc/config.json
 Sections (see `config.example.json` for the full set with defaults):
 
 - **`theme`** *(theming — the main customization surface)*: `background`,
-  `cornerRadius`, `fontFamily`, `fontSize`, `textAlign` (`left`/`center`/`right`),
+  `cornerRadius`, `cardBorder` (hairline edge around the card, off by default),
+  `fontFamily`, `fontSize`, `textAlign` (`left`/`center`/`right`, default `left`),
   `currentScale` (how much the active line grows), and per-state line colors
   `currentColor` / `upcomingColor` / `pastColor`, plus `titleColor` /
   `artistColor` / `statusColor`. Colors are `"#RRGGBB"` or `"#AARRGGBB"`
   (alpha first).
-- **`window`**: `width`, `height`, initial `x`/`y`, and `layer`
-  (`"top"` = above normal windows, `"overlay"` = above fullscreen too,
-  `"bottom"` = behind everything).
+- **`window`**: `width`, `height`, initial `x`/`y`, `mode`, and `layer`.
+  - `mode`: `"overlay"` (default) = a frameless floating widget that sits above
+    the desktop (drag/resize it yourself); `"window"` = a **normal window** your
+    window manager decorates and manages (title bar, move/resize/minimize,
+    appears in the taskbar and alt-tab).
+  - `layer` *(overlay mode only)*: `"top"` = above normal windows,
+    `"overlay"` = above fullscreen too, `"bottom"` = behind everything.
 - **`behavior`**: `positionPollMs` (sync granularity), `scrollDurationMs`
   (line-glide speed), `showInterludes` (♪ for instrumental gaps), `draggable`.
 - **`sources`**: `cache` on/off, `musixmatch` on/off (unofficial last resort).
@@ -96,11 +101,18 @@ restarts in `$XDG_STATE_HOME/live-lrc/state.json` (default
 `config.json`:
 
 - **Zoom**: `Ctrl`+scroll over the lyrics, or the **A−/A+** buttons in the
-  toolbar at the bottom-center of the widget.
-- **Text alignment**: the **L/C/R** button in the bottom toolbar cycles
+  floating toolbar (bottom-center by default).
+- **Text alignment**: the **L/C/R** button in the toolbar cycles
   left → center → right (the letter shows the current alignment).
+- **Move the toolbar**: drag the **⠿** grip on the toolbar to reposition it
+  anywhere on the card.
+- **Toolbar orientation**: the **⇄/⇅** button toggles the toolbar between a
+  horizontal row and a vertical column.
 - **Resize**: drag the **bottom-right corner** (no visible marker; it highlights on hover).
 - **Move**: drag the header (as before).
+
+(In `"window"` mode, moving and resizing are done through your window manager's
+normal window controls instead; zoom and alignment still work as above.)
 
 To reset any of these back to your config defaults, delete `state.json` (or the
 relevant key in it).

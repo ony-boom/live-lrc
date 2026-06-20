@@ -4,9 +4,10 @@
   "theme": {
     "background": "#e6101014",
     "cornerRadius": 16,
+    "cardBorder": false,
     "fontFamily": "",
     "fontSize": 18,
-    "textAlign": "center",
+    "textAlign": "left",
     "currentScale": 1.22,
     "currentColor": "#ffffff",
     "upcomingColor": "#8cffffff",
@@ -18,10 +19,11 @@
   },
 
   "window": {
-    "width": 380,
-    "height": 520,
+    "width": 560,
+    "height": 360,
     "x": 48,
     "y": 48,
+    "mode": "overlay",
     "layer": "top"
   },
 

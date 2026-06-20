@@ -41,9 +41,10 @@ Singleton {
             property JsonObject theme: JsonObject {
                 property string background: "#e6101014"  // card fill (with alpha)
                 property int cornerRadius: 16
+                property bool cardBorder: false          // hairline edge around the card
                 property string fontFamily: ""           // "" = system default
                 property int fontSize: 18                // lyric line size
-                property string textAlign: "center"      // left | center | right
+                property string textAlign: "left"        // left | center | right
                 property real currentScale: 1.22         // current-line emphasis
                 property string currentColor: "#ffffff"  // active line
                 property string upcomingColor: "#8cffffff" // not-yet-sung lines
@@ -55,11 +56,14 @@ Singleton {
             }
 
             property JsonObject window: JsonObject {
-                property int width: 380
-                property int height: 520
+                property int width: 560                   // landscape by default
+                property int height: 360
                 property int x: 48                       // initial top-left x
                 property int y: 48                       // initial top-left y
-                property string layer: "top"             // top | overlay | bottom
+                // "overlay" = frameless floating layer-shell widget (default);
+                // "window" = a normal toplevel window the WM decorates/manages.
+                property string mode: "overlay"
+                property string layer: "top"             // top | overlay | bottom (overlay mode only)
             }
 
             property JsonObject behavior: JsonObject {
