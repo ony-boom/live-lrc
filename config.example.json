@@ -1,0 +1,39 @@
+{
+  "_comment": "Copy to ~/.config/live-lrc/config.json and edit. Every key is optional; omit any to keep its default. Colors are \"#RRGGBB\" or \"#AARRGGBB\" (alpha first). Edits apply live — no restart needed.",
+
+  "theme": {
+    "background": "#e6101014",
+    "cornerRadius": 16,
+    "fontFamily": "",
+    "fontSize": 18,
+    "textAlign": "center",
+    "currentScale": 1.22,
+    "currentColor": "#ffffff",
+    "upcomingColor": "#8cffffff",
+    "pastColor": "#52ffffff",
+    "titleFontSize": 16,
+    "titleColor": "#ffffff",
+    "artistColor": "#bbffffff",
+    "statusColor": "#99ffffff"
+  },
+
+  "window": {
+    "width": 380,
+    "height": 520,
+    "x": 48,
+    "y": 48,
+    "layer": "top"
+  },
+
+  "behavior": {
+    "positionPollMs": 200,
+    "scrollDurationMs": 400,
+    "showInterludes": true,
+    "draggable": true
+  },
+
+  "sources": {
+    "cache": true,
+    "musixmatch": false
+  }
+}

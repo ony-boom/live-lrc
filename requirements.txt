@@ -1,0 +1,9 @@
+# live-lrc has NO third-party runtime dependencies.
+#
+# The lyric fetcher (live_lrc/) uses only the Python standard library
+# (urllib, json, hashlib, argparse, pathlib), so any Python >= 3.9 can run it:
+#
+#     python3 -m live_lrc.fetch --title "Song" --artist "Artist"
+#
+# This file exists so non-Nix packagers have the expected hook; it is, and
+# should stay, empty.

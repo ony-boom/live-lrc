@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+
+# Nix
+result
+result-*
+
+# Editor / OS
+.direnv/
+.DS_Store

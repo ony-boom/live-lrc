@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "live-lrc"
+version = "0.1.0"
+description = "Fetch time-synced (LRC) lyrics for the currently-playing track (Quickshell widget backend)."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+# Intentionally NO runtime dependencies: the fetcher uses only the Python
+# standard library so it runs on any distro without pip/venv.
+dependencies = []
+
+[project.scripts]
+live-lrc-fetch = "live_lrc.fetch:main"
+
+[tool.setuptools.packages.find]
+include = ["live_lrc*"]
