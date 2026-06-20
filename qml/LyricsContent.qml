@@ -67,16 +67,12 @@ Rectangle {
     Behavior on opacity { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
     Behavior on scale { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
 
-    // ---- Live UI overrides (zoom / alignment / toolbar) ----------------
+    // ---- Live zoom + alignment -----------------------------------------
     // LOCAL writable props seeded from UiState (not bound to it): bindings onto a
     // singleton JsonAdapter don't re-evaluate on its async load/write, so we
     // seed once and assign directly on user action, persisting separately.
     property real zoom: 1.0
     property string alignName: Config.theme.textAlign
-    // Toolbar position (-1/-1 = default bottom-center) and orientation.
-    property real toolbarX: -1
-    property real toolbarY: -1
-    property string toolbarOrient: "horizontal"
 
     function seedFromUiState() {
         // Guard against undefined (the UiState file may not have loaded yet):
@@ -84,9 +80,6 @@ Rectangle {
         // caller. Truthy checks cover both the "" sentinel and undefined.
         if (UiState.zoom > 0) content.zoom = UiState.zoom;
         if (UiState.align) content.alignName = UiState.align;
-        if (UiState.tbX >= 0) content.toolbarX = UiState.tbX;
-        if (UiState.tbY >= 0) content.toolbarY = UiState.tbY;
-        if (UiState.tbOrient) content.toolbarOrient = UiState.tbOrient;
     }
 
     readonly property int hAlign:
@@ -106,18 +99,6 @@ Rectangle {
         const next = order[(order.indexOf(content.alignName) + 1) % order.length];
         content.alignName = next; // local + reactive
         UiState.align = next;     // persist
-    }
-    // Move the toolbar to (x,y) in card coords, clamped inside the card; persist.
-    function setToolbarPos(x, y) {
-        content.toolbarX = Math.max(0, Math.min(content.width - toolbar.width, x));
-        content.toolbarY = Math.max(0, Math.min(content.height - toolbar.height, y));
-        UiState.tbX = Math.round(content.toolbarX);
-        UiState.tbY = Math.round(content.toolbarY);
-    }
-    function toggleToolbarOrient() {
-        const next = content.toolbarOrient === "vertical" ? "horizontal" : "vertical";
-        content.toolbarOrient = next;
-        UiState.tbOrient = next;
     }
 
     // One-shot mkdir for the UiState directory (see Component.onCompleted).
@@ -457,22 +438,16 @@ Rectangle {
         }
     }
 
-    // Floating control toolbar — draggable (grip) and switchable between a
-    // horizontal row and a vertical column. Defaults to bottom-center; position
-    // and orientation persist via UiState. Fades up a touch on hover so it
-    // recedes while reading but stays discoverable.
+    // Floating control toolbar — a small row pinned bottom-right. Fades up a
+    // touch on hover so it recedes while reading but stays discoverable.
     Rectangle {
         id: toolbar
-        readonly property bool vertical: content.toolbarOrient === "vertical"
-
-        width: toolbarGrid.implicitWidth + 12
-        height: toolbarGrid.implicitHeight + 8
-        // Default bottom-center until dragged; once positioned, clamp inside the
-        // card so a resize/orientation change never strands it off-edge.
-        x: content.toolbarX < 0 ? (content.width - width) / 2
-           : Math.max(0, Math.min(content.width - width, content.toolbarX))
-        y: content.toolbarY < 0 ? (content.height - height - 12)
-           : Math.max(0, Math.min(content.height - height, content.toolbarY))
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.rightMargin: 12
+        anchors.bottomMargin: 12
+        width: toolbarRow.implicitWidth + 12
+        height: toolbarRow.implicitHeight + 8
         radius: 12
         // Neutral dark tint (not pure black) with a hairline edge.
         color: "#cc191920"
@@ -484,63 +459,13 @@ Rectangle {
         // visible:false when fully faded so it can't take clicks when hidden.
         visible: opacity > 0.01
         Behavior on opacity { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
-        // Morph the pill with a spring, not a flat ease — easing can't settle
-        // organically, which made the orientation switch feel mechanical. One
-        // balanced spring (gentle single overshoot, no ringing) drives the
-        // reshape AND the button reflow, so they move as one physical object.
-        Behavior on width { SpringAnimation { spring: 4; damping: 0.4; mass: 1; epsilon: 0.5 } }
-        Behavior on height { SpringAnimation { spring: 4; damping: 0.4; mass: 1; epsilon: 0.5 } }
 
         HoverHandler { id: toolbarHover }
 
-        Grid {
-            id: toolbarGrid
+        Row {
+            id: toolbarRow
             anchors.centerIn: parent
             spacing: 4
-            // One row when horizontal (huge column cap), one column when vertical.
-            columns: toolbar.vertical ? 1 : 100
-            // Glide the buttons to their new row/column slots — same spring as
-            // the container, so the whole pill morphs cohesively.
-            move: Transition {
-                SpringAnimation { properties: "x,y"; spring: 4; damping: 0.4; mass: 1; epsilon: 0.5 }
-            }
-
-            // Drag handle — press and drag to reposition the toolbar in the card.
-            // Smaller than the buttons (it's a grip, not a primary action), but
-            // its hit area still spans the full height for an easy grab.
-            Item {
-                id: tbGrip
-                implicitWidth: 20
-                implicitHeight: 34
-                Text {
-                    anchors.centerIn: parent
-                    text: "⠿"                       // braille-dots drag affordance
-                    color: Config.theme.titleColor
-                    font.pixelSize: 12
-                    opacity: tbGripMa.pressed ? 1.0 : 0.6
-                }
-                MouseArea {
-                    id: tbGripMa
-                    anchors.fill: parent
-                    cursorShape: Qt.SizeAllCursor
-                    // Offset of the grab point from the toolbar origin, in card
-                    // coords. Reading the pointer in the static card frame
-                    // (mapToItem(content)) keeps the drag from feeding back as
-                    // the toolbar moves.
-                    property real grabDX
-                    property real grabDY
-                    onPressed: function(e) {
-                        const p = mapToItem(content, e.x, e.y);
-                        grabDX = p.x - toolbar.x;
-                        grabDY = p.y - toolbar.y;
-                    }
-                    onPositionChanged: function(e) {
-                        if (!pressed) return;
-                        const p = mapToItem(content, e.x, e.y);
-                        content.setToolbarPos(p.x - grabDX, p.y - grabDY);
-                    }
-                }
-            }
 
             CtlButton {
                 label: content.alignName === "left" ? "L"
@@ -549,11 +474,6 @@ Rectangle {
             }
             CtlButton { label: "A−"; action: () => content.setZoom(content.zoom - 0.1) }
             CtlButton { label: "A+"; action: () => content.setZoom(content.zoom + 0.1) }
-            // Orientation toggle — glyph shows the current axis.
-            CtlButton {
-                label: toolbar.vertical ? "⇅" : "⇄"
-                action: () => content.toggleToolbarOrient()
-            }
         }
     }
 }

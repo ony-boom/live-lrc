@@ -101,13 +101,9 @@ restarts in `$XDG_STATE_HOME/live-lrc/state.json` (default
 `config.json`:
 
 - **Zoom**: `Ctrl`+scroll over the lyrics, or the **A−/A+** buttons in the
-  floating toolbar (bottom-center by default).
+  floating toolbar (bottom-right).
 - **Text alignment**: the **L/C/R** button in the toolbar cycles
   left → center → right (the letter shows the current alignment).
-- **Move the toolbar**: drag the **⠿** grip on the toolbar to reposition it
-  anywhere on the card.
-- **Toolbar orientation**: the **⇄/⇅** button toggles the toolbar between a
-  horizontal row and a vertical column.
 - **Resize**: drag the **bottom-right corner** (no visible marker; it highlights on hover).
 - **Move**: drag the header (as before).
 

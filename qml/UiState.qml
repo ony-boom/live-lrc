@@ -44,9 +44,6 @@ Singleton {
     property alias winH: adapter.winH
     property alias winX: adapter.winX
     property alias winY: adapter.winY
-    property alias tbX: adapter.tbX
-    property alias tbY: adapter.tbY
-    property alias tbOrient: adapter.tbOrient
 
     // writeAdapter()'s atomic write needs `dir` to exist; FileView won't create
     // it. The directory is created at startup by LyricsContent (via the proven
@@ -61,9 +58,9 @@ Singleton {
         // our own writeAdapter() is needless churn and can race the value we
         // just set. (Deleting state.json still resets on next launch.)
         // Persist whenever the widget mutates a value — but DEBOUNCED: when
-        // several properties change in one tick (e.g. tbX + tbY + tbOrient),
-        // firing writeAdapter() per change races and drops some values. The
-        // timer coalesces them into a single write after the tick settles.
+        // several properties change in one tick (e.g. winX + winY on drag
+        // release), firing writeAdapter() per change races and drops some
+        // values. The timer coalesces them into a single write after the tick.
         onAdapterUpdated: saveTimer.restart()
         // Tell consumers the persisted values are now available to apply.
         onLoaded: uiState.loadedFromDisk()
@@ -78,9 +75,6 @@ Singleton {
             property int winH: 0           // 0  inherit card height
             property int winX: -1          // -1 inherit card x
             property int winY: -1          // -1 inherit card y
-            property int tbX: -1           // -1 toolbar default pos (bottom-center)
-            property int tbY: -1           // -1 toolbar default pos
-            property string tbOrient: ""   // "" inherit | horizontal | vertical
         }
     }
 
