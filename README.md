@@ -15,10 +15,10 @@ auto-scrolls in sync with playback.
 
 Two pieces, kept deliberately simple:
 
-| Piece | Language | Job |
-|-------|----------|-----|
-| `shell.qml` + `qml/` | QML (Quickshell) | The floating UI: MPRIS, position sync, highlight/scroll, drag. |
-| `live_lrc/` | Python (stdlib only) | One-shot lyric fetcher invoked per song change; prints JSON. |
+| Piece                | Language             | Job                                                            |
+| -------------------- | -------------------- | -------------------------------------------------------------- |
+| `shell.qml` + `qml/` | QML (Quickshell)     | The floating UI: MPRIS, position sync, highlight/scroll, drag. |
+| `live_lrc/`          | Python (stdlib only) | One-shot lyric fetcher invoked per song change; prints JSON.   |
 
 QML runs the Python backend via Quickshell's `Process` on each song change and
 parses the JSON it prints to stdout. There is **no daemon and no socket** — the
@@ -74,7 +74,7 @@ cp config.example.json ~/.config/live-lrc/config.json
 
 Sections (see `config.example.json` for the full set with defaults):
 
-- **`theme`** *(theming — the main customization surface)*: `background`,
+- **`theme`** _(theming — the main customization surface)_: `background`,
   `cornerRadius`, `cardBorder` (hairline edge around the card, off by default),
   `fontFamily`, `fontSize`, `textAlign` (`left`/`center`/`right`, default `left`),
   `currentScale` (how much the active line grows), and per-state line colors
@@ -86,7 +86,7 @@ Sections (see `config.example.json` for the full set with defaults):
     decorates and manages (title bar, move/resize/minimize, appears in the
     taskbar and alt-tab); `"overlay"` = a frameless floating widget that sits
     above the desktop (drag/resize it yourself).
-  - `layer` *(overlay mode only)*: `"top"` = above normal windows,
+  - `layer` _(overlay mode only)_: `"top"` = above normal windows,
     `"overlay"` = above fullscreen too, `"bottom"` = behind everything.
 - **`behavior`**: `positionPollMs` (sync granularity), `scrollDurationMs`
   (line-glide speed), `showInterludes` (♪ for instrumental gaps), `draggable`.
